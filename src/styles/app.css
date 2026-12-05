@@ -1,0 +1,28 @@
+/* App-level additions layered on top of the original design styles. */
+#root {
+  min-height: 100vh;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+.u-node:focus-visible {
+  outline: none;
+}
+
+.u-node:focus-visible .ring {
+  fill: color-mix(in srgb, var(--c) 18%, var(--bg));
+  stroke-width: 4;
+}
+
+.stage.viewer {
+  min-height: 420px;
+}
+
+.pcard[hidden] {
+  display: none !important;
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "slug": "cve-portal",
+    "name": "CVE Portal",
+    "n": "01",
+    "accent": "#82f3bd",
+    "tagline": "One governed place to plan, run, close and learn from every customer visit.",
+    "role": "Senior Business Analyst / Project Manager",
+    "short": "Customer experience",
+    "cats": [
+      "experience"
+    ],
+    "related": [
+      "bgenie",
+      "book-my-seat",
+      "spm"
+    ]
+  },
+  {
+    "slug": "bgenie",
+    "name": "BGenie",
+    "n": "02",
+    "accent": "#8bb8ff",
+    "tagline": "One structured place to plan, monitor and govern the project portfolio.",
+    "role": "Senior Business Analyst / Product Owner / Project Lead",
+    "short": "Portfolio management",
+    "cats": [
+      "governance"
+    ],
+    "related": [
+      "ibcm",
+      "tda",
+      "cve-portal"
+    ]
+  },
+  {
+    "slug": "ibcm",
+    "name": "iBCM 2.0",
+    "n": "03",
+    "accent": "#ffc078",
+    "tagline": "Continuity planning, assessment and recovery readiness in one workflow-driven platform.",
+    "role": "Lead Business Analyst / Delivery Coordinator",
+    "short": "Business continuity",
+    "cats": [
+      "governance"
+    ],
+    "related": [
+      "bgenie",
+      "tda",
+      "book-my-seat"
+    ]
+  },
+  {
+    "slug": "iverify",
+    "name": "iVerify",
+    "n": "04",
+    "accent": "#82f3bd",
+    "tagline": "Faster, controlled and traceable background verification for candidates and employees.",
+    "role": "Senior Business Analyst / Product Enhancement Lead",
+    "short": "Background verification",
+    "cats": [
+      "automation",
+      "experience"
+    ],
+    "related": [
+      "cve-portal",
+      "lms",
+      "tda"
+    ]
+  },
+  {
+    "slug": "book-my-seat",
+    "name": "Book My Seat",
+    "n": "05",
+    "accent": "#8bb8ff",
+    "tagline": "Self-service seat booking and occupancy visibility for the hybrid workplace.",
+    "role": "Senior Business Analyst / Project Manager",
+    "short": "Workplace booking",
+    "cats": [
+      "experience"
+    ],
+    "related": [
+      "cve-portal",
+      "lms",
+      "ibcm"
+    ]
+  },
+  {
+    "slug": "spm",
+    "name": "SPM",
+    "n": "06",
+    "accent": "#ffc078",
+    "tagline": "Accurate, transparent sales performance and incentive outcomes, reconciled to source data.",
+    "role": "Senior Business Analyst",
+    "short": "Sales performance",
+    "cats": [
+      "data"
+    ],
+    "related": [
+      "tda",
+      "bgenie",
+      "cve-portal"
+    ]
+  },
+  {
+    "slug": "lms",
+    "name": "LMS",
+    "n": "07",
+    "accent": "#82f3bd",
+    "tagline": "Simple learning workflows and clear visibility of completion and participation.",
+    "role": "Business Analyst / Application Enhancement Lead",
+    "short": "Learning management",
+    "cats": [
+      "experience"
+    ],
+    "related": [
+      "iverify",
+      "book-my-seat",
+      "bgenie"
+    ]
+  },
+  {
+    "slug": "tda",
+    "name": "Ticket Data Audit",
+    "n": "08",
+    "accent": "#8bb8ff",
+    "tagline": "Rule-based audit of ticket data that finds exceptions faster and proves compliance.",
+    "role": "Business Analyst / Project Lead",
+    "short": "Audit automation",
+    "cats": [
+      "data",
+      "automation"
+    ],
+    "related": [
+      "spm",
+      "ibcm",
+      "bgenie"
+    ]
+  },
+  {
+    "slug": "rcs8",
+    "name": "RCS8",
+    "n": "09",
+    "accent": "#ffc078",
+    "tagline": "A standard retail classification product, fitted to each end market without losing consistency.",
+    "role": "Business Analyst (ITC Infotech)",
+    "short": "FMCG · BAT (ITC Infotech)",
+    "cats": [
+      "data",
+      "governance"
+    ],
+    "related": [
+      "spm",
+      "tda",
+      "bgenie"
+    ]
+  }
+]
