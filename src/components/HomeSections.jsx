@@ -278,9 +278,10 @@ export function Contact() {
             {siteConfig.resumeUrl ? (
               <a
                 className="btn"
-                target="_blank"
-                rel="noopener noreferrer"
                 href={siteConfig.resumeUrl}
+                download={siteConfig.resumeFileName}
+                target={siteConfig.resumeExternal ? '_blank' : undefined}
+                rel={siteConfig.resumeExternal ? 'noopener noreferrer' : undefined}
               >
                 Resume
               </a>
