@@ -33,7 +33,8 @@ Public site settings live in `.env`. Use `.env.local` for machine-specific overr
 | `VITE_EMAIL_SUBJECT` | Prefilled email subject |
 | `VITE_EMAIL_BODY` | Prefilled email body |
 | `VITE_LINKEDIN_URL` | LinkedIn call to action; hidden when empty |
-| `VITE_RESUME_URL` | Resume call to action; shown as disabled when empty |
+| `VITE_RESUME_URL` | Optional override for the resume link; empty uses the bundled PDF in `Personal_Doc` |
+| `VITE_RESUME_FILENAME` | Filename used when the resume is downloaded |
 | `DEV_HOST`, `DEV_PORT` | Development server binding |
 | `PREVIEW_HOST`, `PREVIEW_PORT` | Preview server binding and Playwright base URL |
 
@@ -86,3 +87,4 @@ screenshots/      visual QA captures (desktop + mobile)
 - Case-study content is kept as HTML fragments in `src/content/cases/` so the authored material can be updated without rewriting React components. `CaseStage` renders the fragment and re-applies the interactive behaviour (tabs, before/after, search, counters).
 - The theme and evidence preferences are stored in browser local storage using the `sp-theme` and `sp-ev` keys.
 - Case studies use hash-based routes, and the selected project and section are reflected in the address bar.
+- The Resume button downloads the PDF in `Personal_Doc` using Vite asset handling; `VITE_RESUME_FILENAME` controls the saved filename and `VITE_RESUME_URL` can override it.

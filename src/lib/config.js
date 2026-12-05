@@ -1,3 +1,5 @@
+import resumeFile from '../../Personal_Doc/Shahbaz_Sardar_Sr_BA_DA 5+.pdf?url'
+
 const env = import.meta.env
 
 function value(key, fallback = '') {
@@ -6,6 +8,8 @@ function value(key, fallback = '') {
 }
 
 const siteName = value('VITE_SITE_NAME', 'Shahbaz Sardar')
+const resumeFileName = value('VITE_RESUME_FILENAME', 'Shahbaz_Sardar_Sr_BA_DA 5+.pdf')
+const resumeUrl = value('VITE_RESUME_URL', resumeFile)
 
 export const siteConfig = {
   name: siteName,
@@ -23,7 +27,9 @@ export const siteConfig = {
   emailSubject: value('VITE_EMAIL_SUBJECT', 'Portfolio enquiry'),
   emailBody: value('VITE_EMAIL_BODY', `Hello ${siteName.split(' ')[0]},`),
   linkedinUrl: value('VITE_LINKEDIN_URL'),
-  resumeUrl: value('VITE_RESUME_URL'),
+  resumeUrl,
+  resumeFileName,
+  resumeExternal: /^https?:\/\//i.test(resumeUrl),
 }
 
 export const emailComposeUrl = (() => {
