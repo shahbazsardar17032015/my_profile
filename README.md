@@ -6,7 +6,7 @@ A Vite + React implementation of the portfolio design in `../Design`. The site i
 
 - React 19
 - Vite 8
-- React Router (hash routing, so deep links work on static hosting)
+- React Router with hash routing, so case-study deep links work on static hosting
 - Playwright end-to-end tests
 
 ## Getting started
@@ -16,7 +16,28 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite.
+Open the local address printed by Vite.
+
+## Configuration
+
+Public site settings live in `.env`. Use `.env.local` for machine-specific overrides; it is ignored by Git. Never put secrets in `VITE_*` variables because they are bundled into the browser build.
+
+| Variable | Purpose |
+| --- | --- |
+| `VITE_SITE_NAME` | Site and footer name |
+| `VITE_SITE_SHORT_NAME` | Brand wordmark used in the navigation |
+| `VITE_SITE_TITLE` | Document title |
+| `VITE_SITE_DESCRIPTION` | Meta description |
+| `VITE_DISCLAIMER` | Footer disclaimer |
+| `VITE_CONTACT_EMAIL` | Recipient for the email call to action |
+| `VITE_EMAIL_SUBJECT` | Prefilled email subject |
+| `VITE_EMAIL_BODY` | Prefilled email body |
+| `VITE_LINKEDIN_URL` | LinkedIn call to action; hidden when empty |
+| `VITE_RESUME_URL` | Resume call to action; shown as disabled when empty |
+| `DEV_HOST`, `DEV_PORT` | Development server binding |
+| `PREVIEW_HOST`, `PREVIEW_PORT` | Preview server binding and Playwright base URL |
+
+`.env.example` documents the same keys.
 
 ## Build and preview
 
@@ -32,14 +53,14 @@ npx playwright install chromium   # first run only
 npm run test:e2e
 ```
 
-The Playwright config builds the production bundle and serves it on `http://127.0.0.1:4173` before running the suite.
+Playwright builds the production bundle and serves the preview bundle before running the suite.
 
 Coverage includes:
 
 - Home page sections, fonts and layout at seven breakpoints
 - Dark/light theme and evidence-tag toggles with persistence
 - Project-map filters, hover previews and click-through
-- Case-study rail, section tabs, URL deep links and keyboard shortcuts
+- Case-study rail, section tabs, hash deep links and keyboard shortcuts
 - Before/after, rule tabs, table search, flow-key notes and KPI counters
 - Mobile project cards, navigation and case tabs
 - A full matrix of all 9 case studies × 7 sections
@@ -53,7 +74,7 @@ src/
     projects.json project-map data (slugs, accents, categories, relations)
     cases/*.html  the nine authored case-study fragments
   context/        theme + evidence preferences
-  lib/            routing and scroll helpers
+  lib/            site config, routing and scroll helpers
   pages/Home.jsx  page composition and scroll/route orchestration
   styles/         original design CSS + small app additions
 e2e/              Playwright specs
@@ -63,5 +84,5 @@ screenshots/      visual QA captures (desktop + mobile)
 ## Notes
 
 - Case-study content is kept as HTML fragments in `src/content/cases/` so the authored material can be updated without rewriting React components. `CaseStage` renders the fragment and re-applies the interactive behaviour (tabs, before/after, search, counters).
-- The theme and evidence preferences are stored in `localStorage` (`sp-theme`, `sp-ev`).
-- Case-study URLs use the original hash format, e.g. `#/cve-portal/challenge`.
+- The theme and evidence preferences are stored in browser local storage using the `sp-theme` and `sp-ev` keys.
+- Case studies use hash-based routes, and the selected project and section are reflected in the address bar.

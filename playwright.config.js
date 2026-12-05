@@ -1,4 +1,10 @@
 import { defineConfig } from '@playwright/test'
+import { loadEnv } from 'vite'
+
+const env = loadEnv('test', process.cwd(), '')
+const host = env.PREVIEW_HOST || '127.0.0.1'
+const port = env.PREVIEW_PORT || '4173'
+const baseURL = `http://${host}:${port}`
 
 export default defineConfig({
   testDir: './e2e',
@@ -7,14 +13,14 @@ export default defineConfig({
   fullyParallel: false,
   reporter: [['list']],
   use: {
-    baseURL: 'http://127.0.0.1:4173',
+    baseURL,
     reducedMotion: 'reduce',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
   webServer: {
-    command: 'npm run build && npm run preview -- --host 127.0.0.1 --port 4173',
-    url: 'http://127.0.0.1:4173',
+    command: `npm run build && npm run preview -- --host ${host} --port ${port}`,
+    url: baseURL,
     reuseExistingServer: true,
     timeout: 120_000,
   },

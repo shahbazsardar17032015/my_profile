@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { usePreferences } from '../context/Preferences.jsx'
+import { siteConfig } from '../lib/config.js'
 import { scrollToId, scrollToTop } from '../lib/scroll.js'
 
 const LINKS = [
@@ -54,7 +55,7 @@ export default function Nav() {
           scrollToTop()
         }}
       >
-        SHAHBAZ<i>.</i>
+        {siteConfig.shortName.toUpperCase()}<i>.</i>
       </a>
       <div className="links">
         {LINKS.map((link) => (

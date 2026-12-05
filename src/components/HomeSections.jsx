@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { emailComposeUrl, siteConfig } from '../lib/config.js'
 import { prefersReducedMotion, scrollToId } from '../lib/scroll.js'
 
 const PHRASES = [
@@ -242,22 +243,28 @@ export function Contact() {
           <h2 style={{ marginTop: '12px' }}>Have a transformation challenge worth solving?</h2>
           <p>Open to Senior Business Analyst, Product and transformation opportunities.</p>
           <div className="btns" style={{ justifyContent: 'center' }}>
-            <a
-              className="btn primary"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://mail.google.com/mail/u/0/?to=test@example.com&su=Test%20Email&body=Hello%20Shahbaz&tf=cm"
-            >
-              Email me
-            </a>
-            <a
-              className="btn"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://linkedin.com/in/shahbaz-sardar"
-            >
-              LinkedIn ↗
-            </a>
+            {emailComposeUrl ? (
+              <a
+                className="btn primary"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={emailComposeUrl}
+              >
+                Email me
+              </a>
+            ) : (
+              <span className="btn" aria-disabled="true">Email me</span>
+            )}
+            {siteConfig.linkedinUrl ? (
+              <a
+                className="btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={siteConfig.linkedinUrl}
+              >
+                LinkedIn ↗
+              </a>
+            ) : null}
             <a
               className="btn"
               href="#top"
@@ -268,7 +275,20 @@ export function Contact() {
             >
               Back to top ↑
             </a>
-            <a className="btn" href="">Resume</a>
+            {siteConfig.resumeUrl ? (
+              <a
+                className="btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                href={siteConfig.resumeUrl}
+              >
+                Resume
+              </a>
+            ) : (
+              <span className="btn" aria-disabled="true" title="Resume link is not configured">
+                Resume
+              </span>
+            )}
           </div>
         </div>
       </div>

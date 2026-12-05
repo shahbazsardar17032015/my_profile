@@ -1,7 +1,34 @@
+# Dependencies
 node_modules/
+
+# Build output
 dist/
+dist-ssr/
+.vite/
+
+# Test and coverage artefacts
 test-results/
 playwright-report/
 blob-report/
-.DS_Store
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local environment overrides (committed defaults live in .env)
+.env.local
+.env.*.local
 *.local
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local caches
+.cache/
