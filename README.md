@@ -35,6 +35,8 @@ Public site settings live in `.env`. Use `.env.local` for machine-specific overr
 | `VITE_LINKEDIN_URL` | LinkedIn call to action; hidden when empty |
 | `VITE_RESUME_URL` | Optional override for the resume link; empty uses the bundled PDF in `Personal_Doc` |
 | `VITE_RESUME_FILENAME` | Filename used when the resume is downloaded |
+| `VITE_PORTRAIT_URL` | Optional override for the hero portrait; empty uses the bundled image in `Personal_Doc` |
+| `VITE_PORTRAIT_ALT` | Alt text for the hero portrait |
 | `DEV_HOST`, `DEV_PORT` | Development server binding |
 | `PREVIEW_HOST`, `PREVIEW_PORT` | Preview server binding and Playwright base URL |
 
@@ -88,3 +90,4 @@ screenshots/      visual QA captures (desktop + mobile)
 - The theme and evidence preferences are stored in browser local storage using the `sp-theme` and `sp-ev` keys.
 - Case studies use hash-based routes, and the selected project and section are reflected in the address bar.
 - The Resume button downloads the PDF in `Personal_Doc` using Vite asset handling; `VITE_RESUME_FILENAME` controls the saved filename and `VITE_RESUME_URL` can override it.
+- The hero portrait is bundled from `Personal_Doc` and can be replaced by changing the imported image or setting `VITE_PORTRAIT_URL`.

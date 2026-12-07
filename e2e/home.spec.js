@@ -17,6 +17,12 @@ test.describe('portfolio home', () => {
     await expect(page.locator('.hero .pill')).toContainText('Senior Business Analyst')
     await expect(page.locator('#type')).not.toBeEmpty()
 
+    const portrait = page.locator('.portrait-photo img')
+    await expect(portrait).toBeVisible()
+    await expect(portrait).toHaveAttribute('alt', /Shahbaz Sardar/i)
+    const naturalWidth = await portrait.evaluate((img) => img.naturalWidth)
+    expect(naturalWidth).toBeGreaterThan(100)
+
     await expect(page.locator('#universe .u-node')).toHaveCount(9)
     await expect(page.locator('.uni-cards .pcard')).toHaveCount(9)
 

@@ -105,7 +105,21 @@ export function Hero({ onJumpToCase }) {
           <span className="float f1"><b>9</b> case studies</span>
           <span className="float f2"><b>30+</b> fit-gap workshops</span>
           <span className="float f3"><b>100+</b> users trained</span>
-          <div className="mono">SS</div>
+          <div className="portrait-photo">
+            {siteConfig.portraitUrl ? (
+              <img
+                src={siteConfig.portraitUrl}
+                alt={siteConfig.portraitAlt}
+                width="128"
+                height="160"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+              />
+            ) : (
+              <div className="mono">SS</div>
+            )}
+          </div>
           <h3>Business analysis with delivery ownership.</h3>
           <p style={{ color: 'var(--muted)', marginTop: '10px', lineHeight: 1.7 }}>
             From discovery and fit-gap analysis to UAT, release and hypercare, I connect business intent
