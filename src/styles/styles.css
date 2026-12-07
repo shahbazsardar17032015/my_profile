@@ -195,9 +195,12 @@ html{scroll-padding-top:90px}
 .links a.on:after{content:'';display:block;height:2px;border-radius:2px;background:var(--mint);margin-top:3px}
 /* hero */
 .portrait{position:relative}
-.float{position:absolute;padding:9px 13px;border-radius:13px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(10px);font:600 12.5px Inter,system-ui,sans-serif;box-shadow:var(--shadow);animation:bob 6s ease-in-out infinite;white-space:nowrap}
+.float{position:absolute;padding:9px 13px;border-radius:13px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:blur(10px);font:600 12.5px Inter,system-ui,sans-serif;box-shadow:var(--shadow);animation:bob 6s ease-in-out infinite;white-space:nowrap;z-index:3}
 .float b{color:var(--mint)}
 .float.f1{top:-16px;right:12px}.float.f2{bottom:-16px;left:14px;animation-delay:-2s}.float.f3{bottom:-16px;right:14px;animation-delay:-4s}
+.portrait-photo{width:168px;height:210px;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(145deg,rgba(130,243,189,.25),rgba(139,184,255,.18));box-shadow:var(--shadow);margin-bottom:22px;transform:rotate(-2deg)}
+.portrait-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%;filter:saturate(.88) contrast(1.03) brightness(.96)}
+body.light .portrait-photo img{filter:saturate(.9) contrast(1.02) brightness(.99)}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .scrollcue{display:inline-flex;align-items:center;gap:10px;margin-top:34px;color:var(--muted);font-size:13px}
 .scrollcue i{width:22px;height:34px;border:2px solid var(--line);border-radius:12px;position:relative}
